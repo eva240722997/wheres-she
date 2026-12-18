@@ -1,0 +1,6 @@
+.venv/
+data/
+vendor/
+__pycache__/
+# page snapshots from testing: they hold what the page showed (a name, places, times)
+.playwright-cli/
