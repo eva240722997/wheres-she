@@ -59,7 +59,7 @@ class Store:
         self._db = sqlite3.connect(db_path, check_same_thread=False)
         import os
 
-        os.chmod(db_path, 0o600)  # her location history: owner-only
+        os.chmod(db_path, 0o600)  # the kid's location history: owner-only
         self._db.row_factory = sqlite3.Row
         self._lock = threading.Lock()
         with self._lock:

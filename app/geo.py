@@ -1,7 +1,7 @@
 """Geometry and the "best guess" that combines watch and AirTag fixes.
 
 Every fix is a circle: a centre and an accuracy radius. A fix also gets worse
-as it ages, because she may have walked on since it was measured, so its
+as it ages, because the kid may have walked on since it was measured, so its
 circle is grown by `speed x age`. The best guess is the inverse-variance
 average of the fresh circles that agree with the most precise one.
 """
@@ -28,7 +28,7 @@ def dist_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def motion(fixes: list[dict[str, Any]], now: float) -> dict[str, Any]:
-    """Is she still or moving, judged from her good (≤100 m) fixes.
+    """Is the kid still or moving, judged from the good (≤100 m) fixes.
 
     Moving: the newest good fix is far from one of the last 10 minutes.
     Still: every good fix of the last 25 minutes agrees with the newest one.
@@ -74,8 +74,8 @@ def best_guess(fixes: list[dict[str, Any]], now: float, fresh_s: float) -> dict[
     if not cands:
         return None
     anchor, anchor_eff = min(cands, key=lambda c: c[1])
-    # Averaging fixes taken at different moments only makes sense while she stands
-    # still; otherwise it would drag the dot back along the path she walked.
+    # Averaging fixes taken at different moments only makes sense while the kid stands
+    # still; otherwise it would drag the dot back along the path walked.
     pool = cands if m["state"] == "still" else [c for c in cands if abs(c[0]["ts"] - anchor["ts"]) <= 180]
     agree = [
         (f, e)

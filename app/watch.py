@@ -1,4 +1,4 @@
-"""Her Apple Watch, read through iCloud Find My (pyicloud) with Family Sharing.
+"""The kid's Apple Watch, read through iCloud Find My (pyicloud) with Family Sharing.
 
 pyicloud is synchronous, so the engine calls this from one worker thread.
 Logging in (password + 2FA) happens in the terminal with `./tracker login-icloud`;
@@ -128,17 +128,17 @@ class WatchSource:
             watches = [d for d in self.devices if d["class"] == "Watch" and d["family"]]
             hint = f" Candidates: {', '.join(w['name'] or '?' for w in watches)}." if watches else ""
             self.state = "no_device"
-            self.message = "Pick her watch in Settings." + hint
+            self.message = "Pick the watch in Settings." + hint
             return None
         self.state, self.message = "ok", ""
         self.last_ok = time.time()
         fix = _fix(target)
         if fix is None:
-            self.message = "Find My has no location for her watch right now."
+            self.message = "Find My has no location for the watch right now."
         return fix
 
     def auto_pick(self) -> dict[str, Any] | None:
-        """If exactly one family member's watch is visible, that's her watch."""
+        """If exactly one family member's watch is visible, that's the kid's watch."""
         watches = [d for d in self.devices if d["class"] == "Watch" and d["family"]]
         return watches[0] if len(watches) == 1 else None
 

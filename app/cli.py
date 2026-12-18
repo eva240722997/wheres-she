@@ -25,7 +25,7 @@ def _yes(prompt: str, default: bool = True) -> bool:
     return default if not val else val.startswith("y")
 
 
-# ---- iCloud (her watch) ------------------------------------------------------------
+# ---- iCloud (the kid's watch) ------------------------------------------------------------
 def login_icloud(args) -> int:
     from pyicloud import PyiCloudService
     from pyicloud.utils import store_password_in_keyring
@@ -80,7 +80,7 @@ def login_icloud(args) -> int:
     if not devs:
         print("No devices visible. Is Family Sharing location sharing on?")
         return 1
-    pick = _ask("Number of HER watch", default)
+    pick = _ask("Number of the KID'S watch", default)
     try:
         dev = devs[int(pick)]
     except (ValueError, IndexError):
@@ -248,7 +248,7 @@ def forget(_args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(prog="tracker", description="Set up the watch + AirTag tracker")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("login-icloud", help="sign in to iCloud Find My and pick her watch")
+    p = sub.add_parser("login-icloud", help="sign in to iCloud Find My and pick the kid's watch")
     p.add_argument("--apple-id")
     p.set_defaults(fn=login_icloud)
     p = sub.add_parser("login-airtag", help="sign in FindMy.py to download AirTag reports")

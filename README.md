@@ -1,13 +1,13 @@
-# Where's She — Apple Watch + AirTag tracker
+# Where Is My Kid — Apple Watch + AirTag tracker
 
-A Home Toolbox card that shows where my daughter is on a map. It reads two sources:
+A Home Toolbox card that shows where my kid is on a map. It reads two sources:
 
 | Source | How it's read | How fresh | How precise |
 |---|---|---|---|
-| **Her Apple Watch** (Family Setup, cellular) | iCloud Find My with Family Sharing (`pyicloud`). The tracker *asks the watch for a fresh fix*, then reads it back. | Every 5 min when she's away/moving, 15 min at a saved place, 60 min at a place in quiet hours, or ~2 min of hard locating on **📡 Locate now** | GPS 5–20 m; Wi-Fi 20–100 m; cell 100 m+ |
+| **The kid's Apple Watch** (Family Setup, cellular) | iCloud Find My with Family Sharing (`pyicloud`). The tracker *asks the watch for a fresh fix*, then reads it back. | Every 5 min when the kid is away/moving, 15 min at a saved place, 60 min at a place in quiet hours, or ~2 min of hard locating on **📡 Locate now** | GPS 5–20 m; Wi-Fi 20–100 m; cell 100 m+ |
 | **The AirTag** | Apple's Find My network (`FindMy.py`) with the AirTag's own key | Every 5 min. A report exists only when a stranger's iPhone passed by | The passer-by iPhone's own position, ±10–100 m |
 
-**Best guess** (the purple dot): every fix is a circle (accuracy radius). An old circle grows with its age, because she may have moved: ~0.15 m/s while she's still, 1.4 m/s or faster while moving. When she's standing still, it averages the circles that agree. When she's moving, it uses only the freshest fix, so the dot doesn't lag behind her. A circle that disagrees is left out. A large circle means "somewhere in here". The page shows how far off each fix may be and how it was measured, so you can tell a GPS fix from a cell-tower guess.
+**Best guess** (the purple dot): every fix is a circle (accuracy radius). An old circle grows with its age, because the kid may have moved: ~0.15 m/s while still, 1.4 m/s or faster while moving. When the kid is standing still, it averages the circles that agree. When the kid is moving, it uses only the freshest fix, so the dot doesn't lag behind her. A circle that disagrees is left out. A large circle means "somewhere in here". The page shows how far off each fix may be and how it was measured, so you can tell a GPS fix from a cell-tower guess.
 
 It can't be more precise than the fixes Apple has. What it adds over the Find My app: fresh-fix requests on a schedule, a "Locate now" that keeps asking until GPS settles, filtering of rough fixes, the AirTag's reports beside the watch's, a trail and history, and arrive/leave alerts.
 
@@ -26,7 +26,7 @@ cd ~/workspace/home-swiss-tools/tracker
 #    Afterwards: remove the new fake "iPhone" from your Apple ID device list, and
 #    consider changing your Apple ID password (do it now, before steps 2-3).
 
-# 2. Her watch: your Apple ID (family organiser) + 2FA, then pick her watch from the list.
+# 2. The kid's watch: your Apple ID (family organiser) + 2FA, then pick the kid's watch from the list.
 ./tracker login-icloud
 
 # 3. AirTag reports: an Apple account session for FindMy.py (same Apple ID is fine).
@@ -35,7 +35,7 @@ cd ~/workspace/home-swiss-tools/tracker
 
 Then open **http://home.local:15250** (or the card on http://home.local):
 - **Places**: tap ＋ Add place, tap the map at home and at school, and set a radius (100–150 m suits a school).
-- **Settings**: her name, polling intervals, and (optionally) phone alerts.
+- **Settings**: the kid's name, polling intervals, and (optionally) phone alerts.
 
 `./tracker status` shows what's set up. `./tracker forget` signs out and deletes the saved passwords.
 
@@ -46,7 +46,7 @@ home.local only works at home, so alerts go through [ntfy](https://ntfy.sh):
 2. Subscribe to a long random topic.
 3. Paste `https://ntfy.sh/<topic>` in Settings, then press "Send a test alert".
 
-Only "<her name> arrived at 🏫 School · 08:02 · ±20 m" is sent, never coordinates. You can also use Apple's own **Find My → People → her → Notify Me**, which works without this tracker.
+Only "<name> arrived at 🏫 School · 08:02 · ±20 m" is sent, never coordinates. You can also use Apple's own **Find My → People → your kid → Notify Me**, which works without this tracker.
 
 ## The AirTag exporter (vendor/export-findmy)
 
@@ -86,7 +86,7 @@ What leaves the Mac:
 ## Troubleshooting
 
 - **Card says "Sign-in needed"**: the iCloud session expired (usually after a few weeks, or after a password change). Run `./tracker login-icloud` (or `login-airtag`). The tracker notices on its own; no restart needed.
-- **"Pick her watch"**: Settings → Her watch, or re-run `./tracker login-icloud`.
+- **"Pick the watch"**: Settings → Kid's watch, or re-run `./tracker login-icloud`.
 - **The dot jumps or the circle is huge**: the watch reported Wi-Fi or cell positioning. Press **📡 Locate now**: the watch usually switches to GPS within a minute or two.
-- **Battery**: each fresh-fix request wakes location services on the watch (and briefly on the family's other devices). Raise the intervals in Settings if her battery doesn't last the day.
+- **Battery**: each fresh-fix request wakes location services on the watch (and briefly on the family's other devices). Raise the intervals in Settings if the watch's battery doesn't last the day.
 - Log: the card's Log button, or `~/workspace/home-swiss-tools/logs/tracker.log`.

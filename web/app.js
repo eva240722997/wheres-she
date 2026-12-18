@@ -1,4 +1,4 @@
-/* Where's She — tracker page. Polls /api/state every 10 s. */
+/* Where Is My Kid — tracker page. Polls /api/state every 10 s. */
 (() => {
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
@@ -73,9 +73,10 @@
   }
 
   function render() {
-    const name = S.child_name || "She";
-    $("#title").textContent = `Where's ${name}?`;
-    document.title = `Where's ${name}`;
+    const name = S.child_name || "My kid";
+    const asked = name === "My kid" ? "my kid" : name; // the name nobody set yet reads as a sentence: "Where is my kid?"
+    $("#title").textContent = `Where is ${asked}?`;
+    document.title = `Where is ${asked}`;
     renderSummary(name);
     renderSources();
     renderLive();
@@ -125,7 +126,7 @@
       bits.push(`${src.today} today`);
       sub = src.state === "ok" ? bits.join(" · ") : `${bits.join(" · ")} — ${src.message}`;
     }
-    if (src.state !== "ok" && !f) main = { not_set_up: "Not set up", needs_login: "Sign-in needed", no_keys: "No key yet", no_device: "Pick her watch", off: "Off", error: "Error" }[src.state] || src.state;
+    if (src.state !== "ok" && !f) main = { not_set_up: "Not set up", needs_login: "Sign-in needed", no_keys: "No key yet", no_device: "Pick the watch", off: "Off", error: "Error" }[src.state] || src.state;
     $(".src-main", el).textContent = main;
     $(".src-sub", el).innerHTML = esc(sub).replace(/(\.\/tracker [a-z-]+)/g, "<code>$1</code>");
     el.title = label;
@@ -185,7 +186,7 @@
       <li data-id="${p.id}">
         <span class="em">${esc(p.emoji || "📍")}</span>
         <div class="grow"><div>${esc(p.name)}</div>
-          <div class="meta">${metres(p.radius)} radius${p.distance != null ? ` · she is ${metres(p.distance)} away` : ""}${p.verdict === "inside" ? " · <b>she's here</b>" : ""}</div></div>
+          <div class="meta">${metres(p.radius)} radius${p.distance != null ? ` · ${metres(p.distance)} away` : ""}${p.verdict === "inside" ? " · <b>here now</b>" : ""}</div></div>
         <label class="check" title="Alerts"><input type="checkbox" data-act="alerts" ${p.alerts ? "checked" : ""}> 🔔</label>
         <button class="btn small" data-act="show">Show</button>
         <button class="btn small" data-act="del" title="Delete">✕</button>
@@ -344,7 +345,7 @@
     if (lastEventId === null) { lastEventId = newest; store.set("lastEventId", newest); return; }
     const fresh = evs.filter((e) => e.id > lastEventId).reverse();
     for (const e of fresh) {
-      const title = `${S.child_name || "She"} ${e.kind === "arrive" ? "arrived at" : "left"} ${e.place_name}`;
+      const title = `${S.child_name || "My kid"} ${e.kind === "arrive" ? "arrived at" : "left"} ${e.place_name}`;
       toast(title, `${hhmm(e.ts)} · ±${metres(e.acc || 0)}`);
       chime(e.kind === "arrive");
       try { if ("Notification" in window && Notification.permission === "granted") new Notification(title); } catch { /* not a secure context */ }
@@ -397,7 +398,7 @@
     box.hidden = false;
     const span = L0.until - L0.started, done = Math.min(1, (now() - L0.started) / span);
     $(".bar i", box).style.width = `${Math.round(done * 100)}%`;
-    $("span", box).textContent = `${L0.burst ? "Asking her watch for a GPS fix" : "Refreshing"}… ${L0.best_acc != null ? `best so far ±${metres(L0.best_acc)}` : "waiting for the watch"}`;
+    $("span", box).textContent = `${L0.burst ? "Asking the watch for a GPS fix" : "Refreshing"}… ${L0.best_acc != null ? `best so far ±${metres(L0.best_acc)}` : "waiting for the watch"}`;
   }
   $("#recenter").addEventListener("click", () => {
     follow = true;

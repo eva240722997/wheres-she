@@ -86,7 +86,7 @@ def make_app(engine: Engine, trusted: set[str]) -> web.Application:
         body = await request.json()
         patch: dict = {}
         if "child_name" in body:
-            patch["child_name"] = str(body["child_name"])[:40].strip() or "My daughter"
+            patch["child_name"] = str(body["child_name"])[:40].strip() or "My kid"
         if "device_id" in body:
             dev = next((d for d in engine.watch.devices if d["id"] == body["device_id"]), None)
             if dev is None:
@@ -178,7 +178,7 @@ def make_app(engine: Engine, trusted: set[str]) -> web.Application:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Where's my daughter: watch + AirTag tracker")
+    ap = argparse.ArgumentParser(description="Where is my kid: watch + AirTag tracker")
     ap.add_argument("--port", type=int, default=5250)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--trusted-host", action="append", default=[], help="extra Host names to accept (LAN IP, home.local, …)")

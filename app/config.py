@@ -23,10 +23,10 @@ AIRTAG_DIR = DATA / "airtags"  # <name>.plist key files + <name>.state.json alig
 KEYRING_FINDMY = "home-tracker-findmy"  # Keychain service for the FindMy.py password
 
 DEFAULTS: dict[str, Any] = {
-    "child_name": "My daughter",
+    "child_name": "My kid",
     "watch": {
         "apple_id": None,  # the parent's Apple ID used for iCloud Find My
-        "device_id": None,  # Find My id of her watch (picked on the page or by the CLI)
+        "device_id": None,  # Find My id of the kid's watch (picked on the page or by the CLI)
         "device_name": None,
     },
     "airtag": {"enabled": True},

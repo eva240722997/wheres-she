@@ -145,7 +145,7 @@ class Engine:
             if self.watch.state == "no_device":
                 pick = self.watch.auto_pick()
                 if pick:
-                    log.info("Using %s (%s) as her watch", pick["name"], pick["owner"])
+                    log.info("Using %s (%s) as the kid's watch", pick["name"], pick["owner"])
                     config.update({"watch": {"device_id": pick["id"], "device_name": pick["name"]}})
                     continue
             if self.watch.state in ("not_set_up", "needs_login", "no_device"):
@@ -244,7 +244,7 @@ class Engine:
 
         if self._http is None:
             self._http = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15))
-        name = self.cfg.get("child_name") or "She"
+        name = self.cfg.get("child_name") or "My kid"
         verb = "arrived at" if ev["kind"] == "arrive" else "left"
         when = datetime.fromtimestamp(ev["ts"]).strftime("%H:%M")
         # Only the place name and time leave the house, never coordinates.
